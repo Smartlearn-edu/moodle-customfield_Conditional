@@ -444,7 +444,7 @@ class schema {
             [
                 'id' => 'n_delivery',
                 'type' => 'select',
-                'label' => 'Delivery mode',
+                'label' => get_string('preset_node_deliverymode', 'customfield_conditional'),
                 'required' => true,
                 'default' => '',
                 'placeholder' => '',
@@ -454,12 +454,12 @@ class schema {
                 'options' => [
                     [
                         'id' => 'o_online',
-                        'label' => 'Online',
+                        'label' => get_string('preset_opt_online', 'customfield_conditional'),
                         'children' => [
                             [
                                 'id' => 'n_sync',
                                 'type' => 'radio',
-                                'label' => 'Session type',
+                                'label' => get_string('preset_node_sessiontype', 'customfield_conditional'),
                                 'required' => true,
                                 'default' => '',
                                 'placeholder' => '',
@@ -469,15 +469,18 @@ class schema {
                                 'options' => [
                                     [
                                         'id' => 'o_sync',
-                                        'label' => 'Synchronous',
+                                        'label' => get_string('preset_opt_synchronous', 'customfield_conditional'),
                                         'children' => [
                                             [
                                                 'id' => 'n_platform',
                                                 'type' => 'text',
-                                                'label' => 'Platform',
+                                                'label' => get_string('preset_node_platform', 'customfield_conditional'),
                                                 'required' => true,
-                                                'default' => 'Google Meet',
-                                                'placeholder' => 'e.g. Google Meet, Zoom',
+                                                'default' => get_string('preset_default_platform', 'customfield_conditional'),
+                                                'placeholder' => get_string(
+                                                    'preset_placeholder_platform',
+                                                    'customfield_conditional'
+                                                ),
                                                 'helptext' => '',
                                                 'hideindisplay' => false,
                                                 'constraints' => [],
@@ -486,10 +489,13 @@ class schema {
                                             [
                                                 'id' => 'n_meetingurl',
                                                 'type' => 'url',
-                                                'label' => 'Meeting link',
+                                                'label' => get_string('preset_node_meetinglink', 'customfield_conditional'),
                                                 'required' => false,
                                                 'default' => '',
-                                                'placeholder' => 'https://meet.google.com/...',
+                                                'placeholder' => get_string(
+                                                    'preset_placeholder_meetinglink',
+                                                    'customfield_conditional'
+                                                ),
                                                 'helptext' => '',
                                                 'hideindisplay' => false,
                                                 'constraints' => [],
@@ -499,7 +505,7 @@ class schema {
                                     ],
                                     [
                                         'id' => 'o_async',
-                                        'label' => 'Asynchronous',
+                                        'label' => get_string('preset_opt_asynchronous', 'customfield_conditional'),
                                         'children' => [],
                                     ],
                                 ],
@@ -508,15 +514,15 @@ class schema {
                     ],
                     [
                         'id' => 'o_offline',
-                        'label' => 'Offline',
+                        'label' => get_string('preset_opt_offline', 'customfield_conditional'),
                         'children' => [
                             [
                                 'id' => 'n_place',
                                 'type' => 'text',
-                                'label' => 'Place / Venue',
+                                'label' => get_string('preset_node_place', 'customfield_conditional'),
                                 'required' => true,
                                 'default' => '',
-                                'placeholder' => 'e.g. Main Campus, Room 204',
+                                'placeholder' => get_string('preset_placeholder_place', 'customfield_conditional'),
                                 'helptext' => '',
                                 'hideindisplay' => false,
                                 'constraints' => [],
@@ -525,7 +531,7 @@ class schema {
                             [
                                 'id' => 'n_time',
                                 'type' => 'time',
-                                'label' => 'Session time',
+                                'label' => get_string('preset_node_sessiontime', 'customfield_conditional'),
                                 'required' => true,
                                 'default' => '',
                                 'placeholder' => '',
@@ -544,7 +550,7 @@ class schema {
             [
                 'id' => 'n_cert',
                 'type' => 'yesno',
-                'label' => 'Includes certificate?',
+                'label' => get_string('preset_node_certificate', 'customfield_conditional'),
                 'required' => false,
                 'default' => '',
                 'placeholder' => '',
@@ -554,12 +560,12 @@ class schema {
                 'options' => [
                     [
                         'id' => 'yes',
-                        'label' => 'Yes',
+                        'label' => get_string('yesno_yes', 'customfield_conditional'),
                         'children' => [
                             [
                                 'id' => 'n_fees',
                                 'type' => 'select',
-                                'label' => 'Certificate fees',
+                                'label' => get_string('preset_node_certfees', 'customfield_conditional'),
                                 'required' => true,
                                 'default' => '',
                                 'placeholder' => '',
@@ -569,12 +575,12 @@ class schema {
                                 'options' => [
                                     [
                                         'id' => 'o_withfees',
-                                        'label' => 'With fees',
+                                        'label' => get_string('preset_opt_withfees', 'customfield_conditional'),
                                         'children' => [
                                             [
                                                 'id' => 'n_certtype',
                                                 'type' => 'radio',
-                                                'label' => 'Certificate format',
+                                                'label' => get_string('preset_node_certformat', 'customfield_conditional'),
                                                 'required' => true,
                                                 'default' => '',
                                                 'placeholder' => '',
@@ -584,12 +590,15 @@ class schema {
                                                 'options' => [
                                                     [
                                                         'id' => 'o_electronic',
-                                                        'label' => 'Electronic',
+                                                        'label' => get_string(
+                                                            'preset_opt_electronic',
+                                                            'customfield_conditional'
+                                                        ),
                                                         'children' => [],
                                                     ],
                                                     [
                                                         'id' => 'o_paper',
-                                                        'label' => 'Paper',
+                                                        'label' => get_string('preset_opt_paper', 'customfield_conditional'),
                                                         'children' => [],
                                                     ],
                                                 ],
@@ -598,7 +607,7 @@ class schema {
                                     ],
                                     [
                                         'id' => 'o_free',
-                                        'label' => 'Free',
+                                        'label' => get_string('preset_opt_free', 'customfield_conditional'),
                                         'children' => [],
                                     ],
                                 ],
@@ -607,7 +616,7 @@ class schema {
                     ],
                     [
                         'id' => 'no',
-                        'label' => 'No',
+                        'label' => get_string('yesno_no', 'customfield_conditional'),
                         'children' => [],
                     ],
                 ],

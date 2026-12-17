@@ -52,6 +52,7 @@ const STRING_KEYS = [
     'defaultvalue',
     'delete',
     'duplicate',
+    'errorjsonmissingnodes',
     'exitfullscreen',
     'expand',
     'fieldlabel',
@@ -119,8 +120,12 @@ const el = (tag, className = '', attrs = {}) => {
  * @param {boolean} disabled Disabled flag.
  * @return {HTMLButtonElement}
  */
-const makeBtn = (text, className, onClick, disabled = false) => {
-    const btn = el('button', className, {type: 'button'});
+const makeBtn = (text, className, onClick, disabled = false, ariaLabel = '') => {
+    const attrs = {type: 'button'};
+    if (ariaLabel) {
+        attrs['aria-label'] = ariaLabel;
+    }
+    const btn = el('button', className, attrs);
     btn.textContent = text;
     btn.disabled = disabled;
     btn.addEventListener('click', onClick);
@@ -392,12 +397,12 @@ export const init = (containerId, schemaInputName, displayModeInputName, presets
                 state.schema = moveNode(state.schema, node.id, -1);
                 syncHiddenInput();
                 renderTree();
-            }, index === 0),
+            }, index === 0, strings.moveup),
             makeBtn('↓', 'btn btn-outline-secondary', () => {
                 state.schema = moveNode(state.schema, node.id, 1);
                 syncHiddenInput();
                 renderTree();
-            }, index === siblingCount - 1),
+            }, index === siblingCount - 1, strings.movedown),
             makeBtn(strings.duplicate, 'btn btn-outline-secondary', () => {
                 state.schema = duplicateNode(state.schema, node.id);
                 syncHiddenInput();
@@ -611,12 +616,12 @@ export const init = (containerId, schemaInputName, displayModeInputName, presets
                             state.schema = moveOption(state.schema, node.id, opt.id, -1);
                             syncHiddenInput();
                             renderTree();
-                        }, optIdx === 0),
+                        }, optIdx === 0, strings.moveup),
                         makeBtn('↓', 'btn btn-sm btn-outline-secondary', () => {
                             state.schema = moveOption(state.schema, node.id, opt.id, 1);
                             syncHiddenInput();
                             renderTree();
-                        }, optIdx === node.options.length - 1),
+                        }, optIdx === node.options.length - 1, strings.movedown),
                         makeBtn(strings.delete, 'btn btn-sm btn-outline-danger', () => {
                             state.schema = removeOption(state.schema, node.id, opt.id);
                             syncHiddenInput();
@@ -728,7 +733,7 @@ export const init = (containerId, schemaInputName, displayModeInputName, presets
             try {
                 const parsed = JSON.parse(jsonTextarea.value);
                 if (!parsed || !Array.isArray(parsed.nodes)) {
-                    throw new Error('Schema JSON must contain a "nodes" array.');
+                    throw new Error(strings.errorjsonmissingnodes);
                 }
                 state.schema = {
                     version: SCHEMA_VERSION,

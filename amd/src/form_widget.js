@@ -210,7 +210,7 @@ const renderNode = (node, memoryValues, strings, uidPrefix, onChange) => {
                 'aria-required': node.required ? 'true' : '',
             });
             const emptyOpt = el('option', '', {value: ''});
-            emptyOpt.textContent = strings.selectanoption || 'Select an option...';
+            emptyOpt.textContent = strings.selectanoption || '';
             control.appendChild(emptyOpt);
 
             (node.options || []).forEach((opt) => {
@@ -313,7 +313,7 @@ const renderNode = (node, memoryValues, strings, uidPrefix, onChange) => {
 export const mountWidget = (container, schema, initialValues = {}, onValuesChange = null) => {
     const memoryValues = {...initialValues};
     const uidPrefix = container.id || `cc_${Math.random().toString(36).slice(2, 8)}`;
-    let strings = {selectanoption: 'Select an option...'};
+    let strings = {selectanoption: ''};
 
     const syncAndNotify = () => {
         const active = {};

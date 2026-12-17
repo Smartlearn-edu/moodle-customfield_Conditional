@@ -24,6 +24,7 @@
 
 namespace customfield_conditional;
 
+use customfield_conditional\form\conditional_element;
 use customfield_conditional\local\schema;
 
 /**
@@ -39,7 +40,7 @@ class field_controller extends \core_customfield\field_controller {
      * @param \MoodleQuickForm $mform The field configuration form.
      */
     public function config_form_definition(\MoodleQuickForm $mform): void {
-        global $OUTPUT, $PAGE;
+        global $OUTPUT;
 
         $mform->addElement(
             'header',
@@ -72,20 +73,16 @@ class field_controller extends \core_customfield\field_controller {
             'containerid' => $containerid,
         ]);
 
-        $mform->addElement(
-            'static',
+        $presetsjson = json_encode(schema::get_presets(), JSON_UNESCAPED_UNICODE);
+        $mform->addElement(new conditional_element(
             'configdata_schema_builder',
             get_string('builderschema', 'customfield_conditional'),
-            $shellhtml
-        );
-        $mform->addHelpButton('configdata_schema_builder', 'builderschema', 'customfield_conditional');
-
-        $presetsjson = json_encode(schema::get_presets(), JSON_UNESCAPED_UNICODE);
-        $PAGE->requires->js_call_amd(
+            $shellhtml,
             'customfield_conditional/builder',
             'init',
             [$containerid, 'configdata[schema]', 'configdata[displaymode]', $presetsjson]
-        );
+        ));
+        $mform->addHelpButton('configdata_schema_builder', 'builderschema', 'customfield_conditional');
     }
 
     /**

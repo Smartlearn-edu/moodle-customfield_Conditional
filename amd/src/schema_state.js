@@ -104,13 +104,14 @@ export const createDefaultNode = (type = 'select', labels = {}) => {
 
     if (type === 'yesno') {
         node.options = [
-            {id: 'yes', label: labels.yes || 'Yes', children: []},
-            {id: 'no', label: labels.no || 'No', children: []},
+            {id: 'yes', label: labels.yes || '', children: []},
+            {id: 'no', label: labels.no || '', children: []},
         ];
     } else if (BRANCHING_TYPES.includes(type)) {
+        const optPrefix = labels.option || '';
         node.options = [
-            createDefaultOption(`${labels.option || 'Option'} 1`),
-            createDefaultOption(`${labels.option || 'Option'} 2`),
+            createDefaultOption(optPrefix ? `${optPrefix} 1` : '1'),
+            createDefaultOption(optPrefix ? `${optPrefix} 2` : '2'),
         ];
     }
 
@@ -270,13 +271,14 @@ export const changeNodeType = (schema, nodeId, newType, labels = {}) => {
         node.options = [];
     } else if (newType === 'yesno') {
         node.options = [
-            {id: 'yes', label: labels.yes || 'Yes', children: []},
-            {id: 'no', label: labels.no || 'No', children: []},
+            {id: 'yes', label: labels.yes || '', children: []},
+            {id: 'no', label: labels.no || '', children: []},
         ];
     } else if (!BRANCHING_TYPES.includes(oldType) || oldType === 'yesno' || !Array.isArray(node.options) || !node.options.length) {
+        const optPrefix = labels.option || '';
         node.options = [
-            createDefaultOption(`${labels.option || 'Option'} 1`),
-            createDefaultOption(`${labels.option || 'Option'} 2`),
+            createDefaultOption(optPrefix ? `${optPrefix} 1` : '1'),
+            createDefaultOption(optPrefix ? `${optPrefix} 2` : '2'),
         ];
     }
 

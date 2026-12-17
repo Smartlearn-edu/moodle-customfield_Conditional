@@ -24,6 +24,7 @@
 
 namespace customfield_conditional;
 
+use customfield_conditional\form\conditional_element;
 use customfield_conditional\local\display_formatter;
 use customfield_conditional\local\schema;
 use customfield_conditional\local\tree_validator;
@@ -70,7 +71,7 @@ class data_controller extends \core_customfield\data_controller {
      * @param \MoodleQuickForm $mform The instance edit form.
      */
     public function instance_form_definition(\MoodleQuickForm $mform): void {
-        global $OUTPUT, $PAGE;
+        global $OUTPUT;
 
         $elementname = $this->get_form_element_name();
         $uielementname = $elementname . '_ui';
@@ -92,18 +93,14 @@ class data_controller extends \core_customfield\data_controller {
             'isrequired' => $isrequired ? '1' : '0',
         ]);
 
-        $mform->addElement(
-            'static',
+        $mform->addElement(new conditional_element(
             $uielementname,
             $field->get_formatted_name(),
-            $widgethtml
-        );
-
-        $PAGE->requires->js_call_amd(
+            $widgethtml,
             'customfield_conditional/form_widget',
             'init',
             [$containerid, $elementname]
-        );
+        ));
     }
 
     /**
