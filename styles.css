@@ -1,0 +1,60 @@
+/* Scoped styles for customfield_conditional (RTL-safe, Bootstrap 5.3 / dark-mode compatible). */
+
+.customfield-conditional-builder .customfield-conditional-node-card {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 0.375rem;
+    background-color: var(--bs-body-bg, #fff);
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.customfield-conditional-builder .customfield-conditional-option-block {
+    border-inline-start: 3px solid var(--bs-primary-border-subtle, #cfe2ff);
+    padding-inline-start: 0.75rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.customfield-conditional-builder .customfield-conditional-children {
+    margin-inline-start: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.customfield-conditional-modal-expanded {
+    max-width: 95vw !important;
+    width: 95vw !important;
+}
+
+.customfield-conditional-form-widget .customfield-conditional-branch {
+    border-inline-start: 3px solid var(--bs-primary-border-subtle, #cfe2ff);
+    padding-inline-start: 1rem;
+    margin-inline-start: 0.25rem;
+    margin-top: 0.75rem;
+}
+
+.customfield-conditional-form-widget .customfield-conditional-field {
+    margin-bottom: 0.875rem;
+}
+
+.customfield-conditional-display-breadcrumb .customfield-conditional-breadcrumb-row + .customfield-conditional-breadcrumb-row {
+    margin-top: 0.25rem;
+}
+
+.customfield-conditional-display-badges .customfield-conditional-badge {
+    font-weight: 400;
+    font-size: 0.875em;
+    padding: 0.35em 0.65em;
+    white-space: normal;
+    text-align: start;
+}
+
+.customfield-conditional-display-list .customfield-conditional-list-children {
+    border-inline-start: 2px solid var(--bs-border-color, #dee2e6);
+    padding-inline-start: 0.75rem;
+    margin-inline-start: 0.25rem;
+    margin-top: 0.25rem;
+}
+
+.customfield-conditional-display-list .customfield-conditional-list-item {
+    margin-bottom: 0.25rem;
+}

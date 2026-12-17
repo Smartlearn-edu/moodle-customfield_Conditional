@@ -1,0 +1,13 @@
+/* Mobile App styles for customfield_conditional. */
+
+.customfield-conditional-mobile .customfield-conditional-mobile-root {
+    margin-bottom: 8px;
+}
+
+.customfield-conditional-mobile ion-chip {
+    font-weight: 600;
+}
+
+html.dark .customfield-conditional-mobile .customfield-conditional-mobile-root {
+    background: transparent;
+}

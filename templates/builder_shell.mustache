@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template customfield_conditional/builder_shell
+
+    Admin tree builder shell mounted inside Moodle's customfield configuration modal.
+
+    Example context (json):
+    {
+        "containerid": "customfield-conditional-builder-123"
+    }
+}}
+<div id="{{containerid}}" class="customfield-conditional-builder border rounded p-3 bg-body-tertiary">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <ul class="nav nav-tabs mb-0" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link active" data-action="tab" data-tab="builder" role="tab" aria-selected="true">
+                    {{#str}}tabbuilder, customfield_conditional{{/str}}
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" data-action="tab" data-tab="preview" role="tab" aria-selected="false">
+                    {{#str}}tabpreview, customfield_conditional{{/str}}
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" data-action="tab" data-tab="json" role="tab" aria-selected="false">
+                    {{#str}}tabjson, customfield_conditional{{/str}}
+                </button>
+            </li>
+        </ul>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="d-flex align-items-center gap-1" data-region="presets-wrapper"></div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-action="toggle-fullscreen">
+                {{#str}}fullscreen, customfield_conditional{{/str}}
+            </button>
+        </div>
+    </div>
+
+    <div data-region="status" class="visually-hidden" aria-live="polite"></div>
+
+    <div data-panel="builder">
+        <div class="mb-3 d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-primary" data-action="add-root">
+                + {{#str}}addrootfield, customfield_conditional{{/str}}
+            </button>
+        </div>
+        <div data-region="tree"></div>
+    </div>
+
+    <div data-panel="preview" class="d-none">
+        <div data-region="preview-form" class="mb-3"></div>
+        <div class="border-top pt-3">
+            <h6 class="fw-semibold mb-2">{{#str}}previewoutput, customfield_conditional{{/str}}</h6>
+            <div data-region="preview-output" class="p-2 border rounded bg-body"></div>
+        </div>
+    </div>
+
+    <div data-panel="json" class="d-none">
+        <div class="mb-2 d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-secondary" data-action="copy-json">
+                {{#str}}copyjson, customfield_conditional{{/str}}
+            </button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="apply-json">
+                {{#str}}applyjson, customfield_conditional{{/str}}
+            </button>
+        </div>
+        <div data-region="json-feedback" class="mb-2"></div>
+        <textarea class="form-control font-monospace small" rows="12" data-region="json-textarea"
+                  aria-label="{{#str}}jsonexportimport, customfield_conditional{{/str}}"></textarea>
+    </div>
+
+    <noscript>
+        <div class="alert alert-warning mt-2 mb-0">
+            {{#str}}nojsnotice, customfield_conditional{{/str}}
+        </div>
+    </noscript>
+</div>
