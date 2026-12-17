@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Conditional field">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#0f6cbf"/>
+  <!-- Root node -->
+  <rect x="22" y="11" width="20" height="10" rx="3" fill="#ffffff"/>
+  <!-- Branching connector lines -->
+  <path d="M32 21v8M18 29h28M18 29v7M46 29v7" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Left branch node -->
+  <rect x="9" y="36" width="18" height="10" rx="3" fill="#f98012"/>
+  <!-- Right branch node -->
+  <rect x="37" y="36" width="18" height="10" rx="3" fill="#ffffff"/>
+  <!-- Sub-branch under left node -->
+  <path d="M18 46v5" stroke="#f98012" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="18" cy="53" r="3" fill="#f98012"/>
+</svg>
