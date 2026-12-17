@@ -1,0 +1,78 @@
+name: Moodle Plugin CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: moodle
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.2', '8.3', '8.4' ]
+        moodle-branch: [ 'MOODLE_502_STABLE', 'main' ]
+        database: [ 'pgsql' ]
+
+    steps:
+      - name: Checkout plugin
+        uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, mbstring, xml, zip, curl, gd, pgsql, mysqli, soap
+          ini-values: max_input_vars=5000
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install moodle-plugin-ci
+        run: |
+          composer global require moodlehq/moodle-plugin-ci:^4
+          echo "$(composer global config bin-dir --absolute)" >> $GITHUB_PATH
+
+      - name: Install Moodle
+        run: |
+          moodle-plugin-ci install --plugin ./plugin --db-type=${{ matrix.database }} --moodle-branch=${{ matrix.moodle-branch }}
+        env:
+          DB: ${{ matrix.database }}
+          MOODLE_BRANCH: ${{ matrix.moodle-branch }}
+
+      - name: PHP Lint
+        if: always()
+        run: moodle-plugin-ci phplint
+
+      - name: Moodle CodeChecker
+        if: always()
+        run: moodle-plugin-ci codechecker --max-warnings 0
+
+      - name: Mustache Lint
+        if: always()
+        run: moodle-plugin-ci mustache
+
+      - name: Grunt
+        if: always()
+        run: moodle-plugin-ci grunt
+
+      - name: PHPUnit
+        if: always()
+        run: moodle-plugin-ci phpunit

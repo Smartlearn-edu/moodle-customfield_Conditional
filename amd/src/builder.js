@@ -118,6 +118,7 @@ const el = (tag, className = '', attrs = {}) => {
  * @param {string} className CSS classes.
  * @param {Function} onClick Click handler.
  * @param {boolean} disabled Disabled flag.
+ * @param {string} [ariaLabel=''] Accessible button label.
  * @return {HTMLButtonElement}
  */
 const makeBtn = (text, className, onClick, disabled = false, ariaLabel = '') => {
